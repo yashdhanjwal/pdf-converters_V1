@@ -1,0 +1,13 @@
+{
+  "name": "free-online-tools-backend",
+  "version": "1.0.0",
+  "description": "Backend for the Free Online Tools website.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "multer": "^2.0.0"
+  }
+}
