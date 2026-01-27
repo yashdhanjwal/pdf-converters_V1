@@ -1,0 +1,3 @@
+## 2024-08-07 - Race Conditions in Async Server Startup
+**Learning:** Using a top-level asynchronous operation (like `fs.mkdir`) without ensuring its completion before the server starts listening for requests (`app.listen`) can create a race condition. A request could arrive and fail if it depends on the async operation, which has not yet finished.
+**Action:** For critical setup operations, either use their synchronous counterparts before starting the server or, preferably, nest the server's startup call (`app.listen`) within the callback of the asynchronous operation to guarantee sequential execution.
