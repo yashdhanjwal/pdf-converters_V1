@@ -65,12 +65,17 @@ app.post('/api/convert/pdf-to-excel', upload.single('file'), (req, res) => {
 app.use(express.static(path.join(__dirname, '../frontend')));
 app.use('/downloads', express.static(path.join(__dirname, 'downloads')));
 
-app.listen(port, () => {
-    console.log(`Server is running on port ${port}`);
-});
-
 // Create an uploads directory if it doesn't exist
-const uploadsDir = './uploads';
-if (!fs.existsSync(uploadsDir)){
-    fs.mkdirSync(uploadsDir);
-}
+const uploadsDir = path.join(__dirname, 'uploads');
+
+// Asynchronously create the uploads directory and start the server.
+// This ensures the uploads directory exists before the server starts accepting requests, preventing a race condition.
+fs.mkdir(uploadsDir, { recursive: true }, (err) => {
+    if (err) {
+        return console.error('Error creating uploads directory:', err);
+    }
+
+    app.listen(port, () => {
+        console.log(`Server is running on port ${port}`);
+    });
+});
