@@ -2,8 +2,12 @@ const express = require('express');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const compression = require('compression');
 
 const app = express();
+
+// ⚡ Bolt: Add compression to reduce file sizes and improve frontend load times.
+app.use(compression());
 const port = process.env.PORT || 3000;
 
 // Set up file storage
